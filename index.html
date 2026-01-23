@@ -55,7 +55,7 @@
         <input id="phone" type="number" placeholder="আপনার ফোন নাম্বার ">
         <select id="district"><option value="">Select District</option></select>
         <input id="upazila" type="text" placeholder="উপজিলা / সিটি">
-        <input id="landmark" type="text" placeholder="এলাকার নাম / ইউনিয়নের নাম/বাসা নাম্বার  ">
+        <input id="landmark" type="text" placeholder="এলাকার নাম   ">
         <div class="order-summary" id="finalSummary"></div>
         <button class="order-btn" id="confirmBtn" onclick="sendOrder()">Place Order</button>
     </div>
@@ -116,7 +116,7 @@
 
     function openForm() {
         const total = qty.black + qty.white;
-        if (total === 0) { alert("Please select at least 1 item!"); return; }
+        if (total === 0) { alert("কমপক্ষে একটি আইটেম সিলেক্ট করুন🔺❌⚠️!"); return; }
         document.getElementById("orderModal").style.display = "flex";
         const delivery = total >= 2 ? 0 : 100;
         const subtotal = total * unitPrice;
@@ -133,12 +133,12 @@
     function sendOrder() {
         const name = document.getElementById("name").value;
         const phone = document.getElementById("phone").value;
-        if (!name || phone.length < 11) { alert("Valid Info Required!"); return; }
+        if (!name || phone.length < 11) { alert("আপনার কোন ভুল হয়েছে, দয়া করে উপরের সকল তথ্য সঠিক দিন🙂❌ "); return; }
 
         const btn = document.getElementById("confirmBtn");
         btn.innerText = "Processing..."; btn.disabled = true;
 
-        const orderID = Math.floor(10000 + Math.random() * 90000);
+        const orderID = Math.floor(1000 + Math.random() * 9000);
         const total = qty.black + qty.white;
         const delivery = total >= 2 ? 0 : 100;
 
@@ -147,8 +147,8 @@
             name: name,
             phone: phone,
             district: document.getElementById("district").value,
-            upazila: document.getElementById("upazila").value,
-            location: document.getElementById("landmark").value || "N/A",
+            upazila: document.getElementById("উপজেলা ").value,
+            location: document.getElementById("লোকাল লোকেশন ").value || "N/A",
             black: qty.black,
             white: qty.white,
             product_total: total * unitPrice,
